@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "Track My Order";
+    var orders = ViewBag.Orders as List<StepUp.Models.Order>;
+}
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold"><i class="bi bi-geo-alt"></i> Track My Order</h2>
+        <p class="text-muted">Enter the email address you used when placing your order.</p>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-5">
+            <form method="post">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger small">@ViewBag.Error</div>
+                }
+                <div class="input-group">
+                    <input type="email" name="email" class="form-control form-control-lg"
+                           placeholder="your@email.com" value="@ViewBag.Email" required />
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-search"></i> Find Orders
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (orders != null)
+    {
+        @if (!orders.Any())
+        {
+            <div class="text-center py-4">
+                <i class="bi bi-inbox fs-1 text-muted"></i>
+                <p class="mt-3 text-muted">No orders found for <strong>@ViewBag.Email</strong>.</p>
+                <p class="small text-muted">Make sure you enter the exact email used at checkout.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="text-muted mb-3">
+                        Found <strong>@orders.Count order(s)</strong> for @ViewBag.Email
+                    </p>
+
+                    @foreach (var order in orders)
+                    {
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">Order #@order.Id</span>
+                                <span class="badge bg-warning text-dark">@order.Status</span>
+                            </div>
+                            <div class="card-body">
+
+                                <!-- Order progress bar -->
+                                <div class="mb-4">
+                                    @{
+                                        int step = order.Status switch {
+                                            "Pending"    => 1,
+                                            "Confirmed"  => 2,
+                                            "Shipped"    => 3,
+                                            "Delivered"  => 4,
+                                            _ => 1
+                                        };
+                                    }
+                                    <div class="d-flex justify-content-between text-center mb-1">
+                                        @foreach (var (label, icon, num) in new[]{
+                                            ("Pending",   "bi-clock",          1),
+                                            ("Confirmed", "bi-check-circle",   2),
+                                            ("Shipped",   "bi-truck",          3),
+                                            ("Delivered", "bi-house-check",    4)
+                                        })
+                                        {
+                                            <div class="flex-fill">
+                                                <i class="bi @icon fs-4 @(step >= num ? "text-primary" : "text-muted")"></i>
+                                                <div class="small @(step >= num ? "fw-bold text-primary" : "text-muted")">
+                                                    @label
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="progress" style="height: 4px;">
+                                        <div class="progress-bar bg-primary"
+                                             style="width: @((step - 1) * 33)%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Order items -->
+                                <table class="table table-sm mb-3">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Size</th>
+                                            <th>Qty</th>
+                                            <th class="text-end">Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in order.OrderItems)
+                                        {
+                                            <tr>
+                                                <td>@item.ProductName</td>
+                                                <td>EU @item.Size</td>
+                                                <td>@item.Quantity</td>
+                                                <td class="text-end">
+                                                    GHS @((item.UnitPrice * item.Quantity).ToString("N2"))
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3" class="text-end fw-bold">Total</td>
+                                            <td class="text-end fw-bold text-primary">
+                                                GHS @order.TotalAmount.ToString("N2")
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+
+                                <div class="text-muted small">
+                                    <i class="bi bi-calendar"></i>
+                                    Ordered on @order.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
+                                    &nbsp;·&nbsp;
+                                    <i class="bi bi-geo-alt"></i> @order.CustomerAddress
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
