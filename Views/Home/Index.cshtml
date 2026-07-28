@@ -1,8 +1,136 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Welcome";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+                min-height: 100vh; display: flex; align-items: center;">
+    <div class="container text-white text-center py-5">
+
+        <p class="text-uppercase letter-spacing mb-3"
+           style="letter-spacing: 4px; font-size: 0.85rem; color: #a0aec0;">
+            Premium Men's Footwear · Ghana
+        </p>
+
+        <h1 class="display-2 fw-bold mb-4" style="line-height: 1.1;">
+            Walk with <span style="color: #f6c90e;">Purpose.</span><br>
+            Step with <span style="color: #f6c90e;">Style.</span>
+        </h1>
+
+        <p class="lead mb-5 mx-auto" style="max-width: 540px; color: #cbd5e0;">
+            Handpicked sandals for the modern Ghanaian man — crafted for comfort,
+            built for every occasion.
+        </p>
+
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="/Products" class="btn btn-lg px-5 py-3 fw-bold"
+               style="background:#f6c90e; color:#1a1a2e; border:none; border-radius:50px;">
+                Shop Now <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="/Checkout/Track" class="btn btn-lg btn-outline-light px-5 py-3 fw-bold"
+               style="border-radius:50px;">
+                Track Order
+            </a>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="mt-5 pt-3" style="animation: bounce 2s infinite;">
+            <i class="bi bi-chevron-double-down" style="font-size: 1.5rem; color: #f6c90e;"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Why Us Section -->
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Why StepUp?</h2>
+            <p class="text-muted">We don't just sell sandals. We deliver confidence.</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 h-100" style="background:#f8f9fa;">
+                    <i class="bi bi-award fs-1 mb-3" style="color:#f6c90e;"></i>
+                    <h5 class="fw-bold">Premium Quality</h5>
+                    <p class="text-muted small mb-0">Every sandal is selected for durability, comfort and craftsmanship.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 h-100" style="background:#f8f9fa;">
+                    <i class="bi bi-truck fs-1 mb-3" style="color:#f6c90e;"></i>
+                    <h5 class="fw-bold">Fast Delivery</h5>
+                    <p class="text-muted small mb-0">We deliver to your doorstep across Ghana quickly and reliably.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 h-100" style="background:#f8f9fa;">
+                    <i class="bi bi-cash-coin fs-1 mb-3" style="color:#f6c90e;"></i>
+                    <h5 class="fw-bold">Pay on Delivery</h5>
+                    <p class="text-muted small mb-0">No upfront payment. Pay when your order arrives at your door.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-4 h-100" style="background:#f8f9fa;">
+                    <i class="bi bi-headset fs-1 mb-3" style="color:#f6c90e;"></i>
+                    <h5 class="fw-bold">Personal Support</h5>
+                    <p class="text-muted small mb-0">Our team calls you to confirm every order. You're never alone.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-5" style="background:#f4f6f9;">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Shop by Style</h2>
+            <p class="text-muted">Find the perfect sandal for every occasion.</p>
+        </div>
+        <div class="row g-3">
+            @foreach (var cat in new[] {
+                ("Casual",      "bi-sun",           "Everyday comfort"),
+                ("Formal",      "bi-briefcase",     "Office & occasions"),
+                ("Slides",      "bi-droplet",       "Easy slip-on style"),
+                ("Traditional", "bi-star",          "Cultural elegance"),
+                ("Outdoor",     "bi-tree",          "Built for adventure")
+            })
+            {
+                <div class="col-6 col-md-4 col-lg">
+                    <a href="/Products?category=@cat.Item1" class="text-decoration-none">
+                        <div class="card border-0 text-center p-4 h-100 rounded-4"
+                             style="transition: all 0.2s; cursor:pointer;"
+                             onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,0.12)'"
+                             onmouseout="this.style.transform='';this.style.boxShadow=''">
+                            <i class="bi @cat.Item2 fs-1 mb-3" style="color:#1a1a2e;"></i>
+                            <h6 class="fw-bold mb-1">@cat.Item1</h6>
+                            <p class="text-muted small mb-0">@cat.Item3</p>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 text-white text-center"
+         style="background: linear-gradient(135deg, #1a1a2e, #0f3460);">
+    <div class="container py-4">
+        <h2 class="fw-bold display-5 mb-3">Ready to Step Up?</h2>
+        <p class="lead mb-4" style="color:#cbd5e0;">
+            Browse our full collection and find your perfect pair today.
+        </p>
+        <a href="/Products" class="btn btn-lg px-5 py-3 fw-bold"
+           style="background:#f6c90e; color:#1a1a2e; border:none; border-radius:50px;">
+            View All Sandals <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+
+<style>
+    @@keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+</style>

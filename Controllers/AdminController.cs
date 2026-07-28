@@ -9,7 +9,7 @@ namespace StepUp.Controllers
     {
         private readonly AppDbContext _db;
         private const string AdminSessionKey = "IsAdminLoggedIn";
-        private const string AdminPassword = "stepup@admin2024";
+        private const string AdminPassword = "FRIMPONG17";
 
         public AdminController(AppDbContext db)
         {
@@ -22,9 +22,7 @@ namespace StepUp.Controllers
             return HttpContext.Session.GetString(AdminSessionKey) == "true";
         }
 
-        // ── LOGIN ──────────────────────────────────────────────
-        // This is the secret entry point — no link points here
-        // URL: /store-management-2024
+        
         [Route("store-management-2024")]
         public IActionResult Login()
         {
